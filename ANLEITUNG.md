@@ -23,3 +23,7 @@ Klassen 5, 6, 7, 9: Kapitelüberschriften und Reihenfolge aus den hochgeladenen 
 ## Neu in v1.3.1
 - Fünf Gelingenstrainer der Klasse 5 aus dem Original-ZIP bytegenau hinzugefügt und in den Einheiten verlinkt.
 - Insgesamt 15 HTML-Anwendungen in den aktiven Jahrgängen. Klasse 6 noch ohne HTML-Anwendungen. Alle Originalanwendungen bleiben unverändert.
+
+## Neu in v1.3.2
+- Ergänzende Bernoulli-Lösungsseite entfernt; die beiden anderen Anwendungen bleiben erhalten.
+- Alle fünf Klasse-5-Trainer samt Links geprüft. Insgesamt 14 Anwendungen.
