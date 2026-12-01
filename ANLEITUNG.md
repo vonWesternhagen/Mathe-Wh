@@ -1,4 +1,4 @@
-# Mathe-WH – Version 1.2.0
+# Mathe-Wh – Version 1.2.0
 
 Die Startseite verlinkt auf die Klassenordner 5 bis 13. Jede Klassenstufe hat eine eigene index.html. Neue Trainer in den passenden Klassenordner als Unterordner ablegen und auf der Klassenübersicht mit einem relativen Link verlinken. Keine personenbezogenen Daten, Zugangsdaten oder Lernstandsdateien in das öffentliche Repository hochladen.
 
@@ -13,3 +13,9 @@ Bei jeder Änderung die Version erhöhen (Patch, Minor oder Major) und die Versi
 
 ## Einheitenstruktur (v1.2.0)
 Klassen 5, 6, 7, 9: Kapitelüberschriften und Reihenfolge aus den hochgeladenen EdM-Büchern Niedersachsen (Inhaltsverzeichnisse). Klasse 10: vorläufig nach dem schulinternen Arbeitsplan Ma 10 G9, da das Buch nicht auffindbar war. Klassen 12/13: EdM Qualifikationsphase gN, Kapitel 1–4 vorläufig Jahrgang 12 (Analytische Geometrie auch im schulinternen Arbeitsplan 12gN), Kapitel 5–6 Jahrgang 13. Kapitel 5 behält den vorhandenen Pfad wahrscheinlichkeitsrechnung. Für Klasse 8 und 11 sind keine Buchinhaltsverzeichnisse verfügbar; daher keine erfundenen Kapitel. Ordnernamen werden mit Kapitelnummer und ASCII-Schreibweise angelegt; Anzeigenamen entsprechen der Quelle. Vorhandene Anwendungen bleiben unverändert, weitere Trainer wurden noch nicht hochgeladen.
+
+## Neu in v1.3.0
+- Mathe-Wh; Jahrgänge 8–11 bleiben leer. Alte leere Kapitelordner 9/10 entfernt (Git-Historie bleibt erhalten).
+- Jahrgänge 12 und 13 zusammengefasst unter klasse-12-13; bisherige Links leiten weiter.
+- Sechs Gelingenstrainer Klasse 7, Analytische Geometrie und ergänzende Bernoulli-Lösung hinzugefügt. Klasse 5 steht noch zum Datei-Upload aus. Klasse 6 hat noch keine HTML-Anwendungen.
+- GitHub Pages ist öffentlich. Kein Passwortschutz eingerichtet. Keine Schülerdaten oder Lernstandsdateien hochladen.

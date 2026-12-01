@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gelingenstrainer – Analytische Geometrie</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#172033; --muted:#68738a; --line:#dfe5ef;
+  --blue:#315ea8; --green:#2d7d5b; --yellow:#a46d00; --orange:#b45726; --purple:#6c4ea1; --cyan:#247b8a; --red:#a83f48; --navy:#243a64;
+  --ok:#237a4b; --warn:#a36b00; --bad:#a63c44; --soft:#eef3fa;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1180px;margin:0 auto;padding:20px}
+header{background:linear-gradient(135deg,#223b69,#315ea8);color:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 10px 30px rgba(37,62,107,.18)}
+header h1{margin:0 0 6px;font-size:clamp(1.55rem,3vw,2.5rem)}
+.brandrow{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.teacher-mark{font-weight:850;font-size:1.05rem;letter-spacing:.08em;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:7px 11px;background:rgba(255,255,255,.09);white-space:nowrap}
+@media(max-width:560px){.brandrow{align-items:center}.teacher-mark{font-size:.9rem;padding:5px 8px}}
+header p{margin:4px 0;color:#e9eefb}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.topbar input{border:none;border-radius:10px;padding:10px 12px;min-width:220px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 13px;font-weight:650}
+.btn:hover{filter:brightness(.98)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.warn{background:#fff7df;border-color:#efd69a;color:#704900}
+.btn.danger{background:#fff0f1;border-color:#eac0c5;color:#8a2f37}
+.btn.ghost{background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
+.layout{display:grid;grid-template-columns:310px 1fr;gap:18px;margin-top:18px}
+@media(max-width:880px){.layout{grid-template-columns:1fr}}
+.sidebar,.main{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 7px 22px rgba(30,45,75,.06)}
+.sidebar{padding:16px;height:max-content;position:sticky;top:10px}
+@media(max-width:880px){.sidebar{position:static}}
+.sidebar h2{font-size:1.05rem;margin:2px 0 12px}
+.modules{display:grid;gap:8px}
+.mod{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px}
+.mod:hover{background:#f9fbff}
+.mod.active{outline:2px solid var(--blue);background:#f1f6ff}
+.mod .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800}
+.mod .title{font-weight:700;font-size:.93rem}.mod .sub{font-size:.76rem;color:var(--muted)}
+.badge{font-size:.76rem;padding:3px 7px;border-radius:999px;background:#eef2f8;color:#536076;font-weight:700}
+.badge.ok{background:#e8f5ee;color:#216b46}.badge.warn{background:#fff4d7;color:#805600}.badge.skip{background:#f2edf9;color:#69478d}
+.progressbox{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.progressline{height:9px;border-radius:99px;background:#e9edf4;overflow:hidden}.progressfill{height:100%;background:linear-gradient(90deg,#2d7d5b,#315ea8);width:0%}
+.main{padding:22px;min-height:620px}
+.breadcrumb{font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.hero-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.hero-row h2{margin:3px 0 3px;font-size:1.55rem}.hero-row p{margin:0;color:var(--muted)}
+.step-pill{white-space:nowrap;background:var(--soft);border-radius:999px;padding:7px 10px;font-size:.8rem;font-weight:800;color:#506078}
+.task{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.task .source{font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.task h3{margin:0 0 10px;font-size:1.12rem}
+.tasktext{font-size:1.04rem}
+.math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;background:#f8fafc;border-left:4px solid #b5c5e5;border-radius:8px;padding:11px 13px;margin:11px 0;overflow-x:auto}
+.notation-note{background:#f8fafc;border:1px solid #dce5f2;border-radius:12px;padding:12px 14px;margin:10px 0 14px}.vector-example{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0}.arrow-name{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.18em}.colvec{display:inline-grid;grid-template-columns:auto;gap:0;position:relative;padding:1px 11px;line-height:1.05;text-align:center;vertical-align:middle;min-width:32px}.colvec span{display:block;padding:0 2px}.colvec:before,.colvec:after{position:absolute;top:50%;transform:translateY(-52%);font-size:3.1em;font-family:Georgia,serif;font-weight:300;line-height:.75}.colvec:before{content:"(";left:0}.colvec:after{content:")";right:0}
+.vec{display:inline-block;vertical-align:middle;text-align:center;line-height:1.05;margin:0 2px}.vec::before{content:"⎛"}.vec::after{content:"⎞"}.vec span{display:block;padding:0 5px}
+.answer{margin-top:16px;display:grid;gap:10px}.answer input,.answer textarea{border:1px solid #cdd6e3;border-radius:10px;padding:11px;background:#fff;width:100%}.answer textarea{min-height:86px;resize:vertical}
+.mc{display:grid;gap:8px}.mc label{border:1px solid var(--line);border-radius:10px;padding:10px 11px;display:flex;gap:8px;align-items:flex-start}.mc label:hover{background:#f8fafc}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.feedback{margin-top:14px;border-radius:12px;padding:12px 14px;display:none}.feedback.show{display:block}.feedback.ok{background:#eaf7f0;border:1px solid #b9dfca;color:#1f6744}.feedback.bad{background:#fff0f1;border:1px solid #e9bec3;color:#88343b}.feedback.info{background:#eef4ff;border:1px solid #c4d6f2;color:#2e4f80}
+.hintbox{margin-top:12px;background:#fff8e5;border:1px solid #efd79b;border-radius:12px;padding:12px 14px;color:#6d4b00;display:none}.hintbox.show{display:block}
+.solution{margin-top:12px;background:#f2eff9;border:1px solid #d7caeb;border-radius:12px;padding:12px 14px;display:none}.solution.show{display:block}
+.mini-status{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.dot{border-radius:999px;padding:4px 8px;background:#f0f3f8;color:#667085;font-size:.76rem;font-weight:700}.dot.done{background:#e6f4ec;color:#28704b}.dot.current{background:#e9f0ff;color:#315ea8}.dot.skipped{background:#f3eef9;color:#704c98}
+.welcome{max-width:800px;margin:30px auto}.welcome h2{font-size:1.8rem}.welcome .callout{background:#edf4ff;border:1px solid #cbdaf3;border-radius:14px;padding:15px;margin:16px 0}.welcome ul{padding-left:20px}
+.footer-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.small{font-size:.82rem;color:var(--muted)}
+.toast{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 8px 25px rgba(0,0,0,.2);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
+kbd{background:#eef1f6;border:1px solid #d6dde8;border-radius:5px;padding:1px 5px;font-size:.8em}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brandrow"><h1>Gelingenstrainer · Analytische Geometrie</h1><div class="teacher-mark">Wh</div></div>
+  <p>Grundlegendes Anforderungsniveau · Wiedereinstieg, Festigen, Verstehen · Klausurtraining</p>
+  <p class="small" style="color:#e7eefb">Du bestimmst das Tempo. Sicheres kannst du überspringen; bei Unsicherheit bekommst du Hilfen in kleinen Schritten.</p>
+  <div class="topbar">
+    <input id="studentName" placeholder="Name / Kürzel (optional)" aria-label="Name oder Kürzel" />
+    <button class="btn ghost" id="overviewBtn">Übersicht</button>
+    <button class="btn ghost" id="exportBtn">Fortschritt exportieren</button>
+    <button class="btn ghost" id="importBtn">Fortschritt importieren</button>
+    <button class="btn ghost" id="resetBtn">Zurücksetzen</button>
+    <input type="file" id="importFile" accept="application/json" style="display:none" />
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Dein Lernweg</h2>
+    <div class="modules" id="modules"></div>
+    <div class="progressbox">
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px"><b>Gesamtfortschritt</b><span id="progressText" class="small">0 %</span></div>
+      <div class="progressline"><div class="progressfill" id="progressFill"></div></div>
+      <div class="small" style="margin-top:8px">✓ sicher · △ noch unsicher · ↷ übersprungen · ○ offen</div>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const C={blue:'#315ea8',green:'#2d7d5b',yellow:'#a46d00',orange:'#b45726',purple:'#6c4ea1',cyan:'#247b8a',red:'#a83f48',navy:'#243a64'};
+
+const modules=[
+ {id:'v',n:1,color:C.blue,title:'Punkte & Vektoren',subtitle:'Grundlagen, Rechnen, Länge, Kollinearität',book:'Buch S. 112–130',steps:[
+  q('v1','Punkt oder Vektor?','Buch S. 113–119','mc',`<div class="notation-note"><b>Notation im Trainer</b><br>Ein Punkt wird z. B. als <b>P(2|−1|4)</b> geschrieben. Einen Vektor kann man als Spaltenvektor mit Pfeil über dem Buchstaben notieren:<div class="vector-example"><span class="arrow-name">v⃗ =</span><span class="colvec"><span>2</span><span>−1</span><span>4</span></span></div>Im laufenden Text verwenden wir aus Platzgründen zusätzlich die gleichbedeutende Kurzschreibweise <b>v⃗=(2|−1|4)ᵀ</b>.</div>Welche Aussage trifft zu?<div class="math">P(2|−1|4)</div>P(2|−1|4) beschreibt einen …`,``,['Punkt','Vektor'],0,[`Ein Punkt beschreibt einen Ort im Koordinatensystem.`,`Die Schreibweise P(…) ist hier der entscheidende Hinweis.`],`P(2|−1|4) ist ein <b>Punkt</b>. Der daneben gezeigte Spaltenvektor beschreibt dagegen eine Richtung bzw. Verschiebung.`),
+  q('v2','Verbindungsvektor','Buch S. 118–124','vector',`Gegeben sind A(2|−1|3) und B(5|3|1). Bestimme den Verbindungsvektor AB.`,`Gib die drei Komponenten getrennt durch Semikolon ein, z. B. 1;2;3.`,null,'3;4;-2',[`Für AB gilt: Endpunkt minus Startpunkt.`,`Rechne komponentenweise: (5−2 | 3−(−1) | 1−3).`],`AB = B−A = (3|4|−2)ᵀ.`),
+  q('v3','Gegenvektor und Länge','Buch S. 119–121','text',`Für v=(3|4|−2)ᵀ: Bestimme den Gegenvektor und die Länge |v|.`,`Schreibe beides kurz auf.`,null,['-3','-4','2','sqrt29'],[`Der Gegenvektor entsteht durch Multiplikation mit −1.`,`Für die Länge gilt √(3²+4²+(−2)²).`],`−v=(−3|−4|2)ᵀ und |v|=√29≈5,39.`),
+  q('v4','Addition und skalare Multiplikation','Buch S. 122–130','vector',`Gegeben sind a=(2|−1|4)ᵀ und b=(−3|2|1)ᵀ. Berechne 2a+b.`,`Gib drei Komponenten ein.`,null,'1;0;9',[`Berechne zuerst 2a.`,`2a=(4|−2|8)ᵀ; addiere danach b.`],`2a+b=(1|0|9)ᵀ.`),
+  q('v5','Kollinearität','Buch S. 128–130','mc',`Sind u=(2|−4|6)ᵀ und v=(−1|2|−3)ᵀ kollinear?`,``,['Ja','Nein'],0,[`Prüfe, ob ein Vektor ein skalares Vielfaches des anderen ist.`,`Vergleiche u mit −2·v.`],`Ja. Es gilt u=−2·v. Die Vektoren sind kollinear.`),
+  q('v6','Kompetenzcheck · Abstand zweier Punkte','Kapiteltest Analytische Geometrie · hilfsmittelfrei · Aufgabe 1','number',`Gegeben sind A(2|−3|−2) und B(5|1|10). Berechne den Abstand |AB|.`,`Gib nur den Abstand ein.`,null,'13',[`Bilde zuerst den Verbindungsvektor AB.`,`AB=(3|4|12)ᵀ. Berechne nun seine Länge.`],`AB=(3|4|12)ᵀ und damit |AB|=√(3²+4²+12²)=√169=<b>13</b>.`),
+  q('v7','Kompetenzcheck · Mittelpunkt','Kapiteltest Analytische Geometrie · hilfsmittelfrei · Aufgabe 7','vector',`Bestimme den Mittelpunkt M der Strecke AB mit A(−4|2|3) und B(2|−1|−5).`,`Gib die drei Koordinaten ein. Dezimalzahlen sind erlaubt.`,null,'-1;0.5;-1',[`Für jede Koordinate nimmst du den Mittelwert der beiden Punktkoordinaten.`,`M=((−4+2)/2 | (2−1)/2 | (3−5)/2).`],`<b>M(−1|0,5|−1)</b>.`)
+ ]},
+ {id:'g',n:2,color:C.green,title:'Geraden',subtitle:'Parameterform, Punktprobe, Spurpunkte',book:'Buch S. 133–141',steps:[
+  q('g1','Gerade aus zwei Punkten','Buch S. 133–136','text',`Gegeben A(1|2|−1), B(5|4|3). Stelle eine Parameterdarstellung der Geraden durch A und B auf.`,`Nutze A als Stützpunkt.`,null,['1','2','-1','4','2','4'],[`Bestimme zuerst AB=B−A.`,`AB=(4|2|4)ᵀ. Nun: x = A + t·AB.`],`g: x=(1|2|−1)ᵀ+t·(4|2|4)ᵀ.`),
+  q('g2','Punktprobe','Buch S. 135–138','mc',`Liegt P(9|6|7) auf g: x=(1|2|−1)ᵀ+t·(4|2|4)ᵀ?`,``,['Ja','Nein'],0,[`Bestimme t zunächst aus einer Koordinate.`,`Aus 9=1+4t folgt t=2. Prüfe damit y und z.`],`Ja. Für t=2 entstehen alle drei Koordinaten von P.`),
+  q('g3','Punkt auf einer Geraden','Buch S. 136–138','vector',`Bestimme auf g: x=(2|−1|3)ᵀ+t·(1|2|−1)ᵀ den Punkt für t=3.`,``,null,'5;5;0',[`Setze t=3 ein.`,`(2|−1|3)+3·(1|2|−1).`],`P(5|5|0).`),
+  q('g4','Spurpunkt einer Geraden','Buch S. 139–141','vector',`g: x=(4|1|−2)ᵀ+t·(−2|3|1)ᵀ. Bestimme den Spurpunkt mit der xy-Ebene.`,`In der xy-Ebene gilt z=0.`,null,'0;7;0',[`Setze die z-Koordinate gleich 0.`,`−2+t=0 ⇒ t=2.`],`Für t=2 ergibt sich S_xy(0|7|0).`),
+  q('g5','Dieselbe Gerade anders darstellen','Buch S. 135–138','mc',`Welche Gerade beschreibt dieselbe Gerade wie g: x=(1|2|3)ᵀ+t·(2|−1|2)ᵀ?`,``,[
+   `x=(3|1|5)ᵀ+s·(−2|1|−2)ᵀ`,
+   `x=(3|1|5)ᵀ+s·(2|1|2)ᵀ`,
+   `x=(1|2|4)ᵀ+s·(2|−1|2)ᵀ`
+  ],0,[`Ein anderer Stützpunkt muss auf g liegen; der Richtungsvektor darf ein Vielfaches sein.`,`Für t=1 liegt (3|1|5) auf g; der Gegenvektor ist ebenfalls erlaubt.`],`Die erste Darstellung beschreibt dieselbe Gerade.`),
+  q('g6','Kompetenzcheck · Parallele durch einen Punkt','Kapiteltest Analytische Geometrie · hilfsmittelfrei · Aufgabe 12','text',`Gegeben ist g: x=(1|3|2)ᵀ+r·(2|1|−1)ᵀ. Gib eine Gleichung der Parallelen h zu g durch P(0|2|−1) an.`,`Schreibe Stütz- und Richtungsvektor auf.`,null,['0','2','-1','2','1','-1'],[`Eine parallele Gerade darf denselben Richtungsvektor besitzen.`,`Nutze P als Stützpunkt und übernimm den Richtungsvektor von g.`],`Eine mögliche Gleichung ist <b>h: x=(0|2|−1)ᵀ+s·(2|1|−1)ᵀ</b>.`)
+ ]},
+ {id:'gg',n:3,color:C.yellow,title:'Lagebeziehungen von Geraden',subtitle:'parallel, identisch, schneidend, windschief',book:'Buch S. 142–148',steps:[
+  q('gg1','Erster Entscheidungsschritt','Buch S. 142–145','mc',`Was prüfst du bei zwei Geraden im Raum sinnvollerweise zuerst?`,``,['Ob die Richtungsvektoren Vielfache sind','Ob die Stützpunkte gleich sind','Ob beide durch den Ursprung gehen'],0,[`Die Richtung entscheidet zuerst, welche Fälle überhaupt möglich sind.`],`Zuerst vergleichst du die Richtungsvektoren.`),
+  q('gg2','Parallel oder identisch?','Buch S. 142–146','mc',`g: x=(1|2|3)ᵀ+t·(2|1|0)ᵀ; h: x=(4|3|1)ᵀ+s·(4|2|0)ᵀ. Welche Lage liegt vor?`,``,['identisch','echt parallel','schneidend','windschief'],1,[`Die Richtungsvektoren sind Vielfache. Also bleiben nur parallel oder identisch.`,`Prüfe b−a=(3|1|−2)ᵀ: Ist das ein Vielfaches von (2|1|0)ᵀ?`],`Die Geraden sind <b>echt parallel</b>.`),
+  q('gg3','Schneidend','Buch S. 143–146','text',`g: x=(0|1|2)ᵀ+t·(1|0|1)ᵀ; h: x=(1|0|2)ᵀ+s·(0|1|1)ᵀ. Bestimme die Lage und ggf. den Schnittpunkt.`,``,null,['schneid','1','1','3'],[`Die Richtungsvektoren sind keine Vielfachen. Setze die Geraden gleich.`,`Aus x folgt t=1, aus y folgt s=1. Prüfe z.`],`t=1 und s=1 erfüllen auch z. Schnittpunkt S(1|1|3); die Geraden schneiden sich.`),
+  q('gg4','Windschief erkennen','Buch S. 143–146','mc',`Zwei Geraden haben nicht parallele Richtungsvektoren. Beim Gleichsetzen ergibt sich ein Widerspruch. Was folgt?`,``,['parallel','identisch','windschief','orthogonal'],2,[`Nicht parallel + kein Schnittpunkt ist der entscheidende Fall.`],`Die Geraden sind windschief.`),
+  q('gg5','Entscheidungsschema','Buch S. 144–146','text',`Formuliere in 2–4 Sätzen dein eigenes Prüfschema für die Lage zweier Geraden.`,`Es geht um Richtungsvektoren und ggf. Gleichsetzen.`,null,['richtungs','vielf','gleich','schnitt'],[`Beginne mit: „Zuerst vergleiche ich …“`,`Wenn die Richtungsvektoren Vielfache sind: parallel/identisch. Sonst: Gleichsetzen.`],`Muster: Zuerst prüfe ich, ob die Richtungsvektoren Vielfache sind. Falls ja, prüfe ich über einen Stützpunkt, ob die Geraden identisch oder echt parallel sind. Falls nein, setze ich die Geraden gleich: Lösung ⇒ Schnitt; keine Lösung ⇒ windschief.`),
+  q('gg6','Kompetenzcheck · Lage und Schnittpunkt','Kapiteltest Analytische Geometrie · hilfsmittelfrei · Aufgabe 14','text',`Untersuche die Lage der Geraden g: x=(−3|−4|−1)ᵀ+r·(2|2|1)ᵀ und h: x=(4|3|1)ᵀ+s·(1|1|−1)ᵀ. Bestimme gegebenenfalls den Schnittpunkt.`,`Nenne Lage und gegebenenfalls den Schnittpunkt.`,null,['schneid','3','2','2'],[`Die Richtungsvektoren sind keine Vielfachen. Setze deshalb die Geraden gleich.`,`Das LGS liefert r=3 und s=−1.`],`Die Geraden <b>schneiden sich</b>. Für r=3 erhält man <b>S(3|2|2)</b>.`)
+ ]},
+ {id:'w',n:4,color:C.orange,title:'Winkel im Raum',subtitle:'Skalarprodukt, Orthogonalität, Winkel',book:'Buch S. 151–159',steps:[
+  q('w1','Skalarprodukt','Buch S. 151–154','number',`Berechne u·v für u=(2|−1|3)ᵀ und v=(1|5|1)ᵀ.`,``,null,'0',[`Multipliziere entsprechende Komponenten und addiere.`,`2·1+(−1)·5+3·1.`],`u·v=0.`),
+  q('w2','Orthogonalität','Buch S. 152–155','mc',`Was bedeutet u·v=0 geometrisch (für von 0 verschiedene Vektoren)?`,``,['Die Vektoren sind parallel','Die Vektoren stehen senkrecht','Die Vektoren sind gleich lang'],1,[`Das Skalarprodukt dient hier als Orthogonalitätskriterium.`],`Die Vektoren stehen senkrecht aufeinander.`),
+  q('w3','Winkel Schritt 1','Buch S. 156–159','number',`u=(1|2|2)ᵀ und v=(2|1|0)ᵀ. Berechne zunächst u·v.`,``,null,'4',[`1·2+2·1+2·0.`],`u·v=4.`),
+  q('w4','Winkel Schritt 2','Buch S. 156–159','text',`Für dieselben Vektoren gilt |u|=3 und |v|=√5. Berechne den Winkel α auf etwa eine Nachkommastelle.`,`Nutze cos(α)=4/(3√5).`,null,['53','53.1','53,1'],[`Setze zuerst 4/(3√5) in den Taschenrechner ein.`,`Dann α=arccos(4/(3√5)).`],`α≈53,1°.`),
+  q('w5','Winkel zwischen Geraden','Buch S. 156–159','mc',`Für den kleineren Winkel zweier Geraden verwendest du bei den Richtungsvektoren sinnvollerweise …`,``,['das Skalarprodukt ohne Betrag','den Betrag des Skalarprodukts','nur die Längen der Richtungsvektoren'],1,[`Der kleinere Geradenwinkel soll unabhängig von der gewählten Richtung der Richtungsvektoren sein.`],`Für den kleineren Winkel nutzt man |u·v|/(|u|·|v|).`),
+  q('w6','Kompetenzcheck · Parameter für Orthogonalität','Kapiteltest Analytische Geometrie · hilfsmittelfrei · Aufgabe 15','number',`Bestimme k so, dass u=(4|1|−2)ᵀ und v=(3|2|k)ᵀ senkrecht aufeinander stehen.`,`Gib nur k ein.`,null,'7',[`Senkrecht bedeutet: u·v=0.`,`12+2−2k=0.`],`14−2k=0 ⇒ <b>k=7</b>.`)
+ ]},
+ {id:'e',n:5,color:C.purple,title:'Ebenen',subtitle:'Parameterform, drei Punkte, Punktprobe',book:'Buch S. 160–166',steps:[
+  q('e1','Aufbau einer Ebene','Buch S. 160–162','mc',`Wie viele voneinander unabhängige Spannvektoren braucht eine Ebene in Parameterform?`,``,['einen','zwei','drei'],1,[`Eine Gerade braucht eine Richtung; eine Ebene zwei.`],`Eine Ebene benötigt zwei nicht kollineare Spannvektoren.`),
+  q('e2','Ebene aus drei Punkten','Buch S. 162–165','text',`A(1|0|2), B(3|1|4), C(0|2|1). Bestimme zwei geeignete Spannvektoren ausgehend von A.`,``,null,['2','1','2','-1','2','-1'],[`Bilde AB und AC.`,`AB=B−A und AC=C−A.`],`AB=(2|1|2)ᵀ und AC=(−1|2|−1)ᵀ.`),
+  q('e3','Parameterdarstellung','Buch S. 160–165','text',`Stelle mit A(1|0|2), AB=(2|1|2)ᵀ und AC=(−1|2|−1)ᵀ die Ebene E auf.`,``,null,['1','0','2','2','1','2','-1','2','-1'],[`Stützvektor + r·erster Spannvektor + s·zweiter Spannvektor.`],`E: x=(1|0|2)ᵀ+r·(2|1|2)ᵀ+s·(−1|2|−1)ᵀ.`),
+  q('e4','Punktprobe Ebene','Buch S. 162–166','mc',`E: x=(1|2|0)ᵀ+r·(2|1|1)ᵀ+s·(1|0|2)ᵀ. Liegt P(6|4|4) in E?`,``,['Ja','Nein'],0,[`Aus y folgt r=2. Nutze dann z, um s zu bestimmen.`,`r=2; aus z: 4=2+2s ⇒ s=1. Prüfe x.`],`Ja. Mit r=2 und s=1 entsteht P(6|4|4).`),
+  q('e5','Spannvektoren prüfen','Buch S. 165–166','mc',`Kann man u=(1|2|3)ᵀ und v=(2|4|6)ᵀ als zwei Spannvektoren einer Ebene verwenden?`,``,['Ja, immer','Nein, sie sind kollinear'],1,[`Prüfe v=2u.`],`Nein. Die Vektoren sind kollinear und spannen nur eine Richtung auf.`),
+  q('e6','Kompetenzcheck · Ebene durch drei Punkte','Kapiteltest Analytische Geometrie · hilfsmittelfrei · Aufgabe 21a','text',`Bestimme eine Parameterdarstellung einer Ebene durch A(2|1|4), B(−2|3|−1) und C(3|1|5).`,`Nutze A als Stützpunkt.`,null,['2','1','4','-4','2','-5','1','0','1'],[`Bilde AB und AC.`,`AB=(−4|2|−5)ᵀ und AC=(1|0|1)ᵀ.`],`Eine mögliche Darstellung ist <b>E: x=(2|1|4)ᵀ+r·(−4|2|−5)ᵀ+s·(1|0|1)ᵀ</b>.`),
+  q('e7','Kompetenzcheck · Ebene und Punktprobe','Kapiteltest Analytische Geometrie · Hilfsmittel · Aufgabe 13b','mc',`Die Ebene E enthält A(4|0|0), B(0|5|0) und C(0|0|3). Welcher der Punkte liegt in E: P(3|1|2) oder Q(2|2,5|0)?`,``,['nur P','nur Q','beide','keiner'],1,[`Stelle E beispielsweise mit A als Stützpunkt und AB, AC als Spannvektoren auf.`,`Für Q ergibt sich eine passende Parameterwahl; für P entsteht ein Widerspruch.`],`Es liegt <b>nur Q(2|2,5|0)</b> in E. Eine mögliche Ebene ist E: x=(4|0|0)ᵀ+r·(−4|5|0)ᵀ+s·(−4|0|3)ᵀ.`)
+ ]},
+ {id:'s',n:6,color:C.cyan,title:'Spurpunkte & Spurgeraden',subtitle:'Ebenen an Achsen und Koordinatenebenen',book:'Buch S. 167–170',steps:[
+  q('s1','Begriffe unterscheiden','Buch S. 167–170','mc',`Was ist eine Spurgerade einer Ebene?`,``,['Schnitt der Ebene mit einer Koordinatenachse','Schnitt der Ebene mit einer Koordinatenebene','Eine Gerade parallel zur Ebene'],1,[`Eine Koordinatenebene ist z. B. die xy-Ebene.`],`Eine Spurgerade ist der Schnitt einer Ebene mit einer Koordinatenebene.`),
+  q('s2','Welche Bedingung?','Buch S. 167–169','mc',`Du suchst die Spurgerade einer Ebene in der yz-Ebene. Welche Bedingung setzt du?`,``,['x=0','y=0','z=0'],0,[`In der yz-Ebene kann x nicht von 0 abweichen.`],`Für die yz-Ebene setzt man x=0.`),
+  q('s3','Spurpunkt auf der x-Achse','Buch S. 167–170','mc',`Welche Bedingungen gelten für einen Spurpunkt einer Ebene auf der x-Achse?`,``,['x=0 und y=0','y=0 und z=0','x=0 und z=0'],1,[`Auf der x-Achse darf nur die x-Koordinate frei sein.`],`Für einen Punkt auf der x-Achse gilt y=0 und z=0.`),
+  q('s4','Spurpunkt berechnen','Buch S. 167–170','vector',`E: x=(1|2|1)ᵀ+r·(1|0|1)ᵀ+s·(0|1|−1)ᵀ. Bestimme den Schnittpunkt von E mit der z-Achse, falls er existiert.`,`Auf der z-Achse gilt x=0 und y=0.`,null,'0;0;2',[`Aus x: 1+r=0 ⇒ r=−1. Aus y: 2+s=0 ⇒ s=−2.`,`Setze r=−1 und s=−2 in z=1+r−s ein.`],`z=1−1−(−2)=2. Achtung: Der Spurpunkt ist S_z(0|0|2).`),
+  q('s5','Spurgerade verstehen','Buch S. 167–170','text',`Warum entsteht beim Schnitt einer Ebene mit einer Koordinatenebene typischerweise eine Gerade und nicht nur ein Punkt?`,`Antworte in einem Satz.`,null,['zwei','ebenen','schnitt','gerade'],[`Zwei verschiedene, nicht parallele Ebenen schneiden sich entlang …`],`Zwei nicht parallele Ebenen schneiden sich in einer Geraden. Diese Schnittgerade ist hier die Spurgerade.`)
+ ]},
+ {id:'ge',n:7,color:C.red,title:'Gerade & Ebene',subtitle:'schneidend, parallel, enthalten',book:'Buch S. 171–174 · Zusatz',steps:[
+  q('ge1','Mögliche Lagen','Buch S. 171–174','mc',`Welche drei Fälle sind für eine Gerade g und eine Ebene E möglich?`,``,['schneidend, parallel, Gerade liegt in E','identisch, windschief, parallel','orthogonal, kollinear, identisch'],0,[`Eine Gerade kann eine Ebene in einem Punkt treffen, sie verfehlen oder vollständig in ihr liegen.`],`Möglich sind: schneidend, echt parallel, oder die Gerade liegt vollständig in der Ebene.`),
+  q('ge2','Verfahren','Buch S. 171–174','mc',`g ist in Parameterform gegeben, E ebenfalls in Parameterform. Welches Verfahren passt zum grundlegenden Einstieg am besten?`,``,['Gleichsetzen von g und E und LGS lösen','Nur Richtungsvektoren vergleichen','Immer ein Kreuzprodukt bilden'],0,[`Ein gemeinsamer Punkt muss gleichzeitig die Gerade und die Ebene erfüllen.`],`Gleichsetzen führt auf ein lineares Gleichungssystem in t, r und s.`),
+  q('ge3','Schnittpunkt','Buch S. 171–174','text',`g: x=(1|0|1)ᵀ+t·(1|1|0)ᵀ; E: x=(0|0|1)ᵀ+r·(1|0|0)ᵀ+s·(0|1|1)ᵀ. Bestimme die Lage.`,``,null,['schnitt','1','1','1'],[`Setze beide Darstellungen gleich. Aus z folgt s=0.`,`Dann aus y: t=s=0. Prüfe x.`],`Für t=0, r=1, s=0 liegt P(1|0|1) in beiden. Die Gerade schneidet E in P.`),
+  q('ge4','Parallel oder enthalten?','Buch S. 171–174','mc',`Wenn beim Gleichsetzen von g und E unendlich viele Lösungen für Punkte der Geraden möglich sind, was bedeutet das?`,``,['g ist parallel und außerhalb','g liegt in E','g ist windschief zu E'],1,[`Dann erfüllt jeder Punkt der Geraden die Ebenengleichung.`],`Die Gerade liegt vollständig in der Ebene.`),
+  q('ge5','Keine Lösung','Buch S. 171–174','mc',`Beim Gleichsetzen einer Geraden mit einer Ebene ist das LGS widersprüchlich. Welche Lage liegt vor?`,``,['Gerade liegt in Ebene','Gerade schneidet Ebene','Gerade ist parallel zur Ebene'],2,[`Kein gemeinsamer Punkt bedeutet: Die Gerade trifft die Ebene nicht.`],`Die Gerade ist echt parallel zur Ebene.`)
+ ]},
+ {id:'x',n:8,color:C.navy,title:'Vernetzte Aufgaben',subtitle:'mehrere Werkzeuge zusammenführen',book:'Buch S. 175–179 · Überblick/Klausurtraining',steps:[
+  q('x1','Werkzeug wählen','Buch S. 175–179','mc',`Du sollst entscheiden, ob zwei Geraden sich schneiden. Was ist ein sinnvoller erster Schritt?`,``,['Richtungsvektoren vergleichen','Längen der Stützvektoren berechnen','Spurpunkte bestimmen'],0,[`Die Richtungen grenzen die möglichen Lagefälle ein.`],`Zuerst Richtungsvektoren vergleichen; anschließend je nach Ergebnis gleichsetzen bzw. Stützpunkt prüfen.`),
+  q('x2','Kombination: Gerade und Winkel','Buch S. 175–179','text',`g: x=(1|0|2)ᵀ+t·(2|1|−1)ᵀ und h: x=(5|2|0)ᵀ+s·(−1|0|1)ᵀ. Bestimme nur die Lagebeziehung und den Schnittpunkt.`,``,null,['schneid','5','2','0'],[`Setze die Geraden gleich.`,`Aus y folgt t=2. Bestimme dann s.`],`Die Geraden schneiden sich in S(5|2|0).`),
+  q('x3','Kombination: Winkel','Buch S. 175–179','text',`Für die Richtungsvektoren u=(2|1|−1)ᵀ und v=(−1|0|1)ᵀ: Berechne den kleineren Winkel der Geraden.`,``,null,['30'],[`u·v=−3, |u|=√6, |v|=√2.`,`Für den kleineren Winkel: cos α=3/(√12)=√3/2.`],`α=30°.`),
+  q('x4','Kombination: Ebene','Buch S. 175–179','text',`A(1|1|0), B(3|1|1), C(1|4|2). Stelle eine Ebene durch A, B und C auf.`,``,null,['1','1','0','2','0','1','0','3','2'],[`Nutze A als Stützpunkt und bilde AB sowie AC.`],`AB=(2|0|1)ᵀ, AC=(0|3|2)ᵀ; E: x=(1|1|0)ᵀ+r·(2|0|1)ᵀ+s·(0|3|2)ᵀ.`),
+  q('x5','Reflexion','Übergreifend','text',`Welcher Bereich ist für dich nach dieser Runde noch am unsichersten – und warum?`,`Schreibe 1–3 Sätze.`,null,['any'],[`Hier gibt es kein „falsch“. Benenne möglichst konkret einen Bereich oder Aufgabentyp.`],`Diese Antwort dient deiner eigenen Lernplanung. Nutze anschließend die Übersicht und springe gezielt in den Bereich zurück.`)
+ ]},
+ {id:'ka',n:9,color:C.orange,title:'Klausurtraining · Pflichtteil',subtitle:'ohne Taschenrechner · kurze sichere Verfahren',book:'Buch S. 178–179 · Klausurtraining Teil A',steps:[
+  q('ka1','Koordinatenebenen erkennen','Buch S. 178 · ähnlich Teil A Nr. 1','mc',`Welcher Punkt liegt gleichzeitig in der x₁x₂-Ebene und in der x₂x₃-Ebene, aber nicht im Ursprung?`,``,['A(0|3|0)','B(2|0|0)','C(0|0|4)','D(1|1|0)'],0,[`In der x₁x₂-Ebene gilt x₃=0; in der x₂x₃-Ebene gilt x₁=0.`,`Damit darf nur die x₂-Koordinate von 0 verschieden sein.`],`Richtig ist <b>A(0|3|0)</b>. Der Punkt liegt auf der x₂-Achse.`),
+  q('ka2','Spiegelung ohne Taschenrechner','Buch S. 178 · ähnlich Teil A Nr. 2','vector',`Der Punkt A(2|−3|5) wird an der x₁x₂-Ebene gespiegelt. Bestimme den Bildpunkt A′.`,`Gib die drei Koordinaten ein, z. B. 1;2;3.`,null,'2;-3;-5',[`Bei einer Spiegelung an der x₁x₂-Ebene bleiben x₁ und x₂ gleich.`,`Nur die x₃-Koordinate wechselt ihr Vorzeichen.`],`A′(2|−3|−5).`),
+  q('ka3','Parallelogramm und Diagonalen','Buch S. 178 · ähnlich Teil A Nr. 3','text',`Gegeben sind A(1|1|1), B(5|1|3), C(7|5|5) und D(3|5|3). Zeige kurz, dass ABCD ein Parallelogramm ist, und bestimme den Schnittpunkt seiner Diagonalen.`,`Notiere passende Vektoren und den Schnittpunkt.`,null,['4','0','2','2','4','2','4','3','3'],[`Vergleiche AB mit DC und AD mit BC.`,`AB=(4|0|2)ᵀ und DC=(4|0|2)ᵀ; AD=(2|4|2)ᵀ und BC=(2|4|2)ᵀ. Der Diagonalenschnittpunkt ist der Mittelpunkt von AC.`],`AB=DC=(4|0|2)ᵀ und AD=BC=(2|4|2)ᵀ. Also ist ABCD ein Parallelogramm. Der Mittelpunkt von AC ist <b>S(4|3|3)</b>.`),
+  q('ka4','Dieselbe Gerade anders darstellen','Buch S. 178 · ähnlich Teil A Nr. 4','text',`Gegeben ist g: x=(2|−1|3)ᵀ+t·(4|2|−2)ᵀ. Gib eine zweite Parameterdarstellung derselben Geraden an. Nutze den Punkt für t=1 als neuen Stützpunkt und halbiere anschließend den Richtungsvektor.`,`Schreibe die neue Geradengleichung auf.`,null,['6','1','1','2','1','-1'],[`Für t=1 erhältst du einen weiteren Punkt der Geraden.`,`Der neue Stützpunkt ist (6|1|1)ᵀ; ein möglicher Richtungsvektor ist (2|1|−1)ᵀ.`],`Eine mögliche Darstellung ist <b>g: x=(6|1|1)ᵀ+s·(2|1|−1)ᵀ</b>.`),
+  q('ka5','Liegen drei Punkte auf einer Geraden?','Buch S. 178 · ähnlich Teil A Nr. 5','mc',`Gegeben sind A(1|2|−1), B(3|5|1) und C(5|8|3). Liegen die drei Punkte auf einer Geraden?`,``,['Ja','Nein'],0,[`Bilde AB und AC.`,`AB=(2|3|2)ᵀ und AC=(4|6|4)ᵀ=2·AB.`],`Ja. Die Verbindungsvektoren sind kollinear; daher liegen A, B und C auf einer Geraden.`),
+  q('ka6','Spurpunkte einer Geraden','Buch S. 178 · ähnlich Teil A Nr. 6','text',`Die Gerade g verläuft durch P(2|3|4) und Q(3|4|5). Bestimme die drei Spurpunkte mit den Koordinatenebenen.`,`Nutze g: x=(2|3|4)ᵀ+t·(1|1|1)ᵀ.`,null,['0','1','2','-1','0','1','-2','-1'],[`Für die xy-Ebene setzt du z=0, für die xz-Ebene y=0 und für die yz-Ebene x=0.`,`z=0 ⇒ t=−4; y=0 ⇒ t=−3; x=0 ⇒ t=−2.`],`S_xy(−2|−1|0), S_xz(−1|0|1), S_yz(0|1|2).`),
+  q('ka7','Parameter und rechter Winkel','Buch S. 178 · ähnlich Teil A Nr. 7','number',`A(0|0|0), B(2|1|0), C(t|3|0). Für welchen Wert von t ist der Winkel ABC ein rechter Winkel?`,`Gib nur t ein.`,null,'1',[`Für einen rechten Winkel bei B müssen BA und BC orthogonal sein.`,`BA=(−2|−1|0)ᵀ und BC=(t−2|2|0)ᵀ. Setze ihr Skalarprodukt gleich 0.`],`(−2)(t−2)+(−1)·2=0 ⇒ −2t+2=0 ⇒ <b>t=1</b>.`)
+ ]},
+ {id:'kb',n:10,color:C.navy,title:'Klausurtraining · Wahlteil',subtitle:'mit Taschenrechner · vernetzte und längere Aufgaben',book:'Buch S. 179 · Klausurtraining Teil B',steps:[
+  q('kb1','Gerade und besonderer Punkt','Buch S. 179 · ähnlich Teil B Nr. 11','text',`Gegeben sind A(8|6|4) und B(5|4|3). Stelle die Gerade g durch A und B auf. Bestimme anschließend den Punkt auf g, dessen drei Koordinaten gleich sind.`,`Gib Geradengleichung und Punkt an.`,null,['8','6','4','-3','-2','-1','2'],[`AB=(−3|−2|−1)ᵀ.`,`Setze 8−3t = 6−2t = 4−t. Daraus folgt t=2.`],`g: x=(8|6|4)ᵀ+t·(−3|−2|−1)ᵀ. Für t=2 erhält man <b>P(2|2|2)</b>.`),
+  q('kb2','Anwendung: Bewegung im Raum','Buch S. 179 · ähnlich Teil B Nr. 12','text',`Ein Forschungsballon bewegt sich näherungsweise pro Minute um v=(0,6|−0,8|0,3) km. Beim Start befindet er sich in P₀(180|120|90). a) Bestimme seine Geschwindigkeit in km/h. b) Bestimme seine Position nach 2 Minuten. c) Prüfe, ob er auf seiner Bahn durch Q(186|112|93) fliegt.`,`Runde die Geschwindigkeit auf eine Nachkommastelle.`,null,['62.6','181.2','118.4','90.6','ja'],[`Geschwindigkeit: Berechne zuerst |v| in km/min und multipliziere mit 60.`,`Nach 2 Minuten gilt P₂=P₀+2v. Für Q prüfst du, ob Q−P₀ ein Vielfaches von v ist.`],`|v|=√1,09≈1,044 km/min, also etwa <b>62,6 km/h</b>. Nach 2 min: <b>P₂(181,2|118,4|90,6)</b>. Für Q gilt Q−P₀=(6|−8|3)=10·v, also <b>ja</b>.`),
+  q('kb3','Zwei Geraden: Schnitt und Winkel','Buch S. 179 · ähnlich Teil B Nr. 13','text',`g: x=(2|−3|4)ᵀ+k·(4|1|−2)ᵀ und h: x=(4|−6|4)ᵀ+s·(1|2|−1)ᵀ. Bestimme den Schnittpunkt und den kleineren Schnittwinkel.`,`Runde den Winkel auf eine Nachkommastelle.`,null,['6','-2','2','44.5'],[`Gleichsetzen liefert k=1 und s=2.`,`Für den Winkel: u·v=8, |u|=√21, |v|=√6.`],`Die Geraden schneiden sich in <b>S(6|−2|2)</b>. Es gilt cos α=8/(√21·√6), daher <b>α≈44,5°</b>.`),
+  q('kb4','Gerade und Ebene','Buch S. 179 · Klausurtyp erweitert','text',`E: x=(1|1|0)ᵀ+r·(2|0|1)ᵀ+s·(0|3|2)ᵀ und g: x=t·(1|1|1)ᵀ. Untersuche die Lage von g und E und bestimme gegebenenfalls den Schnittpunkt.`,`Löse das entstehende LGS.`,null,['schneid','7'],[`Setze die drei Koordinaten gleich: t=1+2r, t=1+3s, t=r+2s.`,`Das LGS liefert r=3, s=2 und t=7.`],`Es gibt genau eine Lösung. Die Gerade <b>schneidet</b> die Ebene in <b>S(7|7|7)</b>.`),
+  q('kb5','Spurpunkte und Spurgerade einer Ebene','Buch S. 178–179 · ähnlich Spur-Aufgaben','text',`E: x=(3|0|0)ᵀ+r·(−3|2|0)ᵀ+s·(−3|0|4)ᵀ. Bestimme die drei Spurpunkte auf den Koordinatenachsen. Gib anschließend eine Parameterdarstellung der Spurgeraden in der x₁x₂-Ebene an.`,`Nutze für die x₁x₂-Spurgerade die beiden Spurpunkte auf x₁- und x₂-Achse.`,null,['3','0','2','4','-3','2'],[`Auf der x₁-Achse gilt x₂=x₃=0; entsprechend für die anderen Achsen.`,`Die Spurpunkte sind S₁(3|0|0), S₂(0|2|0), S₃(0|0|4). Die Spurgerade in der x₁x₂-Ebene verläuft durch S₁ und S₂.`],`S₁(3|0|0), S₂(0|2|0), S₃(0|0|4). Eine mögliche Spurgerade ist <b>g₁₂: x=(3|0|0)ᵀ+λ·(−3|2|0)ᵀ</b>.`)
+ ]}
+];
+
+function q(id,title,source,type,prompt,placeholder,options,answer,hints,solution){return {id,title,source,type,prompt,placeholder,options,answer,hints,solution}}
+
+const defaultState={name:'',currentModule:'v',currentStep:0,steps:{},moduleStatus:{},started:true};
+let state=load();
+
+function load(){try{const s=JSON.parse(localStorage.getItem('gelingen_geo_v1'));return {...defaultState,...s,steps:s?.steps||{},moduleStatus:s?.moduleStatus||{}}}catch(e){return JSON.parse(JSON.stringify(defaultState))}}
+function save(){localStorage.setItem('gelingen_geo_v1',JSON.stringify(state));renderModules();updateProgress()}
+function norm(s){return String(s??'').toLowerCase().trim().replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'').replace(/[()\[\]{}]/g,'').replace(/→/g,'')}
+function tokens(s){return norm(s).split(/[^a-z0-9äöüß.+\-/]+/).filter(Boolean)}
+function check(step,val){
+  if(step.type==='mc') return Number(val)===step.answer;
+  const n=norm(val);
+  if(step.type==='number') return Math.abs(parseFloat(n)-parseFloat(step.answer))<0.02;
+  if(step.type==='vector'){
+    const nums=n.split(/[;|,\/]+/).filter(x=>x!=='').map(Number); const exp=String(step.answer).split(';').map(Number);
+    return nums.length===exp.length && nums.every((x,i)=>Math.abs(x-exp[i])<0.02);
+  }
+  if(Array.isArray(step.answer)){
+    if(step.answer[0]==='any') return n.length>4;
+    return step.answer.every(k=>n.includes(norm(k)));
+  }
+  return n.includes(norm(step.answer));
+}
+function getStepState(id){return state.steps[id]||{status:'open',hints:0,attempts:0,answer:''}}
+function setStepState(id,obj){state.steps[id]={...getStepState(id),...obj};save()}
+function moduleFor(id){return modules.find(m=>m.id===id)}
+function current(){const m=moduleFor(state.currentModule);return [m,m.steps[state.currentStep]]}
+
+function renderModules(){
+ const box=document.getElementById('modules');box.innerHTML='';
+ modules.forEach(m=>{
+   const st=moduleStatus(m); const b=document.createElement('button');b.className='mod'+(m.id===state.currentModule?' active':'');
+   b.innerHTML=`<span class="n" style="background:${m.color}">${m.n}</span><span><span class="title">${m.title}</span><br><span class="sub">${m.subtitle}</span></span><span class="badge ${st.cls}">${st.label}</span>`;
+   b.onclick=()=>{state.currentModule=m.id;state.currentStep=firstOpenIndex(m);save();renderMain()};box.appendChild(b)
+ });
+}
+function moduleStatus(m){
+ const ss=m.steps.map(s=>getStepState(s.id).status);
+ if(ss.every(x=>x==='secure')) return {label:'✓ sicher',cls:'ok'};
+ if(ss.every(x=>x==='skipped')) return {label:'↷ überspr.',cls:'skip'};
+ if(ss.some(x=>x==='secure'||x==='unsure'||x==='skipped')) return {label:'△ läuft',cls:'warn'};
+ return {label:'○ offen',cls:''};
+}
+function firstOpenIndex(m){let i=m.steps.findIndex(s=>['open','unsure'].includes(getStepState(s.id).status));return i<0?0:i}
+function updateProgress(){
+ const all=modules.flatMap(m=>m.steps); const done=all.filter(s=>['secure','skipped'].includes(getStepState(s.id).status)).length;
+ const pct=Math.round(done/all.length*100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressText').textContent=pct+' %';
+}
+function stepDots(m){return m.steps.map((s,i)=>{const st=getStepState(s.id).status;let c=i===state.currentStep?'current':st==='secure'?'done':st==='skipped'?'skipped':'';return `<span class="dot ${c}">${i+1}.${st==='secure'?' ✓':st==='skipped'?' ↷':''}</span>`}).join('')}
+function renderMain(){
+ const [m,step]=current(); const ss=getStepState(step.id);
+ const main=document.getElementById('main');
+ main.innerHTML=`
+  <div class="breadcrumb">Etappe ${m.n} von ${modules.length}</div>
+  <div class="hero-row"><div><h2 style="color:${m.color}">${m.title}</h2><p>${m.subtitle} · ${m.book}</p></div><div class="step-pill">Schritt ${state.currentStep+1}/${m.steps.length}</div></div>
+  <div class="mini-status">${stepDots(m)}</div>
+  <section class="task">
+   <div class="source">Aufgabenquelle / Orientierung: ${step.source}</div>
+   <h3>${step.title}</h3>
+   <div class="tasktext">${step.prompt}</div>
+   ${answerHTML(step,ss)}
+   <div class="actions">
+    <button class="btn primary" id="checkBtn">Antwort prüfen</button>
+    <button class="btn warn" id="hintBtn">Tipp</button>
+    <button class="btn" id="solutionBtn">Lösung zeigen</button>
+    <button class="btn" id="skipBtn">Überspringen</button>
+   </div>
+   <div id="feedback" class="feedback"></div>
+   <div id="hintbox" class="hintbox"></div>
+   <div id="solution" class="solution"><b>Lösung / Musterweg</b><br>${step.solution}</div>
+  </section>
+  <div class="footer-controls">
+   <button class="btn" id="prevBtn">← zurück</button>
+   <button class="btn good" id="nextBtn">weiter →</button>
+   <button class="btn" id="nextModuleBtn">Nächste Etappe</button>
+  </div>`;
+ bind(step,m,ss);
+}
+function answerHTML(step,ss){
+ if(step.type==='mc') return `<div class="answer mc">${step.options.map((o,i)=>`<label><input type="radio" name="ans" value="${i}" ${String(ss.answer)===String(i)?'checked':''}> <span>${o}</span></label>`).join('')}</div>`;
+ const ph=step.placeholder||'Deine Antwort';
+ if(step.type==='text') return `<div class="answer"><textarea id="answerInput" placeholder="${ph}">${ss.answer||''}</textarea></div>`;
+ return `<div class="answer"><input id="answerInput" inputmode="decimal" placeholder="${ph}" value="${ss.answer||''}"></div>`;
+}
+function getAnswer(step){if(step.type==='mc'){const r=document.querySelector('input[name=ans]:checked');return r?r.value:''}return document.getElementById('answerInput')?.value||''}
+function bind(step,m,ss){
+ document.getElementById('checkBtn').onclick=()=>{
+   const val=getAnswer(step); if(val===''){toast('Bitte gib zuerst eine Antwort ein.');return}
+   const ok=check(step,val); const attempts=(ss.attempts||0)+1;
+   setStepState(step.id,{answer:val,attempts,status:ok?'secure':'unsure'});
+   showFeedback(ok?'<b>✓ Das sitzt.</b> Du kannst weitergehen.':'<b>Noch nicht ganz.</b> Nutze einen Tipp oder prüfe deinen Ansatz noch einmal.',ok?'ok':'bad');
+ };
+ document.getElementById('hintBtn').onclick=()=>{
+   const s=getStepState(step.id); const idx=Math.min(s.hints||0,step.hints.length-1); const text=step.hints[idx]||'Schau noch einmal auf die Grundidee des aktuellen Schritts.';
+   setStepState(step.id,{hints:(s.hints||0)+1,status:s.status==='open'?'unsure':s.status});
+   const box=document.getElementById('hintbox');box.innerHTML=`<b>Tipp ${idx+1}</b><br>${text}`;box.classList.add('show')
+ };
+ document.getElementById('solutionBtn').onclick=()=>{document.getElementById('solution').classList.add('show'); const s=getStepState(step.id); if(s.status==='open')setStepState(step.id,{status:'unsure'})};
+ document.getElementById('skipBtn').onclick=()=>{setStepState(step.id,{status:'skipped'});advance()};
+ document.getElementById('nextBtn').onclick=()=>advance();
+ document.getElementById('nextModuleBtn').onclick=()=>nextModule();
+ document.getElementById('prevBtn').onclick=()=>retreat();
+}
+function showFeedback(html,type){const f=document.getElementById('feedback');f.className='feedback show '+type;f.innerHTML=html}
+function advance(){const m=moduleFor(state.currentModule); if(state.currentStep<m.steps.length-1){state.currentStep++;save();renderMain()}else{nextModule()}}
+function retreat(){if(state.currentStep>0){state.currentStep--;save();renderMain();return}const mi=modules.findIndex(m=>m.id===state.currentModule);if(mi>0){state.currentModule=modules[mi-1].id;state.currentStep=modules[mi-1].steps.length-1;save();renderMain()}}
+function nextModule(){const mi=modules.findIndex(m=>m.id===state.currentModule);if(mi<modules.length-1){state.currentModule=modules[mi+1].id;state.currentStep=firstOpenIndex(modules[mi+1]);save();renderMain()}else{renderOverview(true)}}
+function renderOverview(final=false){
+ const main=document.getElementById('main');
+ const rows=modules.map(m=>{const st=moduleStatus(m);const secure=m.steps.filter(s=>getStepState(s.id).status==='secure').length;const skip=m.steps.filter(s=>getStepState(s.id).status==='skipped').length;return `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:center"><div><b style="color:${m.color}">${m.n}. ${m.title}</b><div class="small">${secure}/${m.steps.length} sicher · ${skip} übersprungen</div></div><button class="btn" onclick="jump('${m.id}')">Öffnen</button></div>`}).join('');
+ main.innerHTML=`<div class="welcome"><div class="breadcrumb">Lernübersicht</div><h2>${final?'Runde beendet – deine Übersicht':'Wo stehst du gerade?'}</h2><p>Die Übersicht ist keine Bewertung. Sie zeigt nur, welche Bereiche du bereits bearbeitet, übersprungen oder noch offen hast.</p>${rows}<div class="callout"><b>Tipp:</b> Öffne gezielt einen Bereich, bei dem noch Unsicherheit besteht. Sicheres musst du nicht wiederholen.</div></div>`;
+}
+window.jump=(id)=>{state.currentModule=id;state.currentStep=firstOpenIndex(moduleFor(id));save();renderMain()}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+
+// Header actions
+document.getElementById('studentName').value=state.name||'';
+document.getElementById('studentName').addEventListener('change',e=>{state.name=e.target.value;save()});
+document.getElementById('overviewBtn').onclick=()=>renderOverview(false);
+document.getElementById('exportBtn').onclick=()=>{const data={...state,exportedAt:new Date().toISOString(),app:'Gelingenstrainer Analytische Geometrie'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gelingenstrainer-fortschritt.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Wirklich den gesamten Lernstand in diesem Browser löschen?')){localStorage.removeItem('gelingen_geo_v1');state=JSON.parse(JSON.stringify(defaultState));document.getElementById('studentName').value='';save();renderMain();toast('Lernstand zurückgesetzt.')}};
+document.getElementById('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);state={...defaultState,...d,steps:d.steps||{},moduleStatus:d.moduleStatus||{}};save();document.getElementById('studentName').value=state.name||'';renderMain();toast('Fortschritt importiert.')}catch(err){alert('Die Datei konnte nicht gelesen werden.')}};r.readAsText(f)};
+
+renderModules();updateProgress();renderMain();
+</script>
+</body>
+</html>
