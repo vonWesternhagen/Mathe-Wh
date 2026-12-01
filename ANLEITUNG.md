@@ -19,3 +19,7 @@ Klassen 5, 6, 7, 9: Kapitelüberschriften und Reihenfolge aus den hochgeladenen 
 - Jahrgänge 12 und 13 zusammengefasst unter klasse-12-13; bisherige Links leiten weiter.
 - Sechs Gelingenstrainer Klasse 7, Analytische Geometrie und ergänzende Bernoulli-Lösung hinzugefügt. Klasse 5 steht noch zum Datei-Upload aus. Klasse 6 hat noch keine HTML-Anwendungen.
 - GitHub Pages ist öffentlich. Kein Passwortschutz eingerichtet. Keine Schülerdaten oder Lernstandsdateien hochladen.
+
+## Neu in v1.3.1
+- Fünf Gelingenstrainer der Klasse 5 aus dem Original-ZIP bytegenau hinzugefügt und in den Einheiten verlinkt.
+- Insgesamt 15 HTML-Anwendungen in den aktiven Jahrgängen. Klasse 6 noch ohne HTML-Anwendungen. Alle Originalanwendungen bleiben unverändert.
