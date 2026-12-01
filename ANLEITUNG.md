@@ -1,4 +1,4 @@
-# Mathe-WH – Version 1.1.0
+# Mathe-WH – Version 1.2.0
 
 Die Startseite verlinkt auf die Klassenordner 5 bis 13. Jede Klassenstufe hat eine eigene index.html. Neue Trainer in den passenden Klassenordner als Unterordner ablegen und auf der Klassenübersicht mit einem relativen Link verlinken. Keine personenbezogenen Daten, Zugangsdaten oder Lernstandsdateien in das öffentliche Repository hochladen.
 
@@ -10,3 +10,6 @@ Künftige Trainer sollen ohne Anmeldung und ohne Übermittlung von Lernständen 
 
 ## Versionierung
 Bei jeder Änderung die Version erhöhen (Patch, Minor oder Major) und die Versionsangaben sowie bei Änderungen am Stylesheet dessen Cache-Version anpassen.
+
+## Einheitenstruktur (v1.2.0)
+Klassen 5, 6, 7, 9: Kapitelüberschriften und Reihenfolge aus den hochgeladenen EdM-Büchern Niedersachsen (Inhaltsverzeichnisse). Klasse 10: vorläufig nach dem schulinternen Arbeitsplan Ma 10 G9, da das Buch nicht auffindbar war. Klassen 12/13: EdM Qualifikationsphase gN, Kapitel 1–4 vorläufig Jahrgang 12 (Analytische Geometrie auch im schulinternen Arbeitsplan 12gN), Kapitel 5–6 Jahrgang 13. Kapitel 5 behält den vorhandenen Pfad wahrscheinlichkeitsrechnung. Für Klasse 8 und 11 sind keine Buchinhaltsverzeichnisse verfügbar; daher keine erfundenen Kapitel. Ordnernamen werden mit Kapitelnummer und ASCII-Schreibweise angelegt; Anzeigenamen entsprechen der Quelle. Vorhandene Anwendungen bleiben unverändert, weitere Trainer wurden noch nicht hochgeladen.
